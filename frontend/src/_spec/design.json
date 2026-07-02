@@ -1,0 +1,219 @@
+{
+  "aesthetic": "framer-inspired",
+  "layout_archetype": "sidebar-app",
+  "design_reference": "framer",
+  "fonts": {
+    "display": {
+      "family": "GT Walsheim Framer Medium",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Inter Variable",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#0099ff",
+      "bg": "#090909",
+      "border": "#262626",
+      "primary": "#ffffff",
+      "scheme": "dark",
+      "secondary": "#ffffff",
+      "text": "#ffffff"
+    },
+    "typography": {
+      "bodyFont": "Inter Variable",
+      "displayFont": "GT Walsheim Framer Medium",
+      "fontFamily": "'Playfair Display', 'Montserrat', Arial, sans-serif; headings in Playfair, body in Montserrat.",
+      "fontType": "serif for headings, modern sans-serif for body"
+    },
+    "radii": {
+      "default": "xl (32px on cards, buttons: 24px, nav: 32px)",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "Soft gold-tinted drop shadow, subtle inner-glow on glass",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Fixed top navigation, dark/light toggle, section jump links, WhatsApp quick-access.",
+      "props": []
+    },
+    {
+      "name": "HeroSection",
+      "path": "src/components/HeroSection.jsx",
+      "purpose": "Brand introduction, instant CTA access, set luxury mood.",
+      "props": []
+    },
+    {
+      "name": "WhyChooseUsSection",
+      "path": "src/components/WhyChooseUsSection.jsx",
+      "purpose": "Showcase brand differentiators and inspire trust.",
+      "props": []
+    },
+    {
+      "name": "FeaturedCategoriesGrid",
+      "path": "src/components/FeaturedCategoriesGrid.jsx",
+      "purpose": "Visually highlight product/gift categories",
+      "props": []
+    },
+    {
+      "name": "FeaturedProductsGrid",
+      "path": "src/components/FeaturedProductsGrid.jsx",
+      "purpose": "Show featured handmade products and enable quick WhatsApp inquiries/orders.",
+      "props": []
+    },
+    {
+      "name": "CustomerReviewsCarousel",
+      "path": "src/components/CustomerReviewsCarousel.jsx",
+      "purpose": "Build trust and social proof.",
+      "props": []
+    },
+    {
+      "name": "InstagramGallery",
+      "path": "src/components/InstagramGallery.jsx",
+      "purpose": "Display SS Celebration Studio Instagram visuals for authenticity and inspiration.",
+      "props": []
+    },
+    {
+      "name": "ContactFormSection",
+      "path": "src/components/ContactFormSection.jsx",
+      "purpose": "Collect and display enquiries and business contact info.",
+      "props": []
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Provide site navigation, contact info, and legal details.",
+      "props": []
+    },
+    {
+      "name": "FloatingWhatsAppButton",
+      "path": "src/components/FloatingWhatsAppButton.jsx",
+      "purpose": "Enable instant order/query on WhatsApp from any scroll position.",
+      "props": []
+    },
+    {
+      "name": "BackToTopButton",
+      "path": "src/components/BackToTopButton.jsx",
+      "purpose": "Improve long-page navigation; luxury feel.",
+      "props": []
+    },
+    {
+      "name": "LoadingScreen",
+      "path": "src/components/LoadingScreen.jsx",
+      "purpose": "Visual feedback during async data loads, brand reinforcement.",
+      "props": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "HeroSection",
+        "WhyChooseUsSection",
+        "FeaturedCategoriesGrid",
+        "FeaturedProductsGrid",
+        "CustomerReviewsCarousel",
+        "InstagramGallery",
+        "ContactFormSection",
+        "Footer",
+        "FloatingWhatsAppButton",
+        "BackToTopButton",
+        "LoadingScreen"
+      ],
+      "layout_plan": [
+        {
+          "section": "shell",
+          "composition": "Persistent left sidebar/rail navigation + a main content panel — an app shell, NOT a centered marketing column."
+        },
+        {
+          "section": "hero-panel",
+          "composition": "Main-panel hero: headline + primary action beside a dashboard/product preview card."
+        },
+        {
+          "section": "feature-grid",
+          "composition": "Bento-style tiles inside the content panel (unequal sizes)."
+        },
+        {
+          "section": "cta",
+          "composition": "Inline CTA card pinned within the content panel."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Home",
+      "route": "#home"
+    },
+    {
+      "label": "Categories",
+      "route": "#categories"
+    },
+    {
+      "label": "Products",
+      "route": "#products"
+    },
+    {
+      "label": "Reviews",
+      "route": "#reviews"
+    },
+    {
+      "label": "Gallery",
+      "route": "#gallery"
+    },
+    {
+      "label": "Contact",
+      "route": "#contact"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Categories",
+      "route": "#categories"
+    },
+    {
+      "label": "Products",
+      "route": "#products"
+    },
+    {
+      "label": "Contact",
+      "route": "#contact"
+    }
+  ],
+  "auth_pattern": "none",
+  "notes": "TYPOGRAPHY (from the framer design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"GT Walsheim Framer Medium\" for headings/hero, body \"Inter Variable\" for body/labels. These are proprietary/system fonts — do NOT add a Google Fonts \u003clink\u003e; the system fallback baked into the stack is intentional and correct. Never substitute a serif.\n\nDesign DNA: Premium, feminine, luxury handmade. Glassmorphism across all cards/CTAs. Palette: Lavender (#B497D6), white, soft purple, light pink, gold accents. Typography: large display serif for headings, modern sans-serif for body. High contrast for readability, gold/lavender gradients, soft shadows, focus glow for inputs/buttons. Visual motifs: floral curves, blurred backgrounds, gold dividers. Surfaces are subtly layered. All sections/components separated visually by color or glass contrast. Generous spacing. Card corners very rounded. Button/CTA outlines and icons in gold.. Animation: Framer Motion with softened, luxe transitions, staggered grid/card reveals, smooth fade/slide.. Interaction: Animated on entry/hover, glass lifts, gold glow on hover, all CTAs accentuated, floating buttons pulse, smooth scroll.. Color scheme: light.\n\nLAYOUT ARCHETYPE: sidebar-app — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: framer — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Framer-design-analysis\ndescription: \"A confident dark-canvas builder marketing site that treats the page like a working artboard — pure black surfaces, white display type set in GT Walsheim Medium with aggressive negative tracking, and a single confident blue (#0099ff) reserved for hyperlinks and selection states. The page rhythm is broken by oversized vibrant gradient atmosphere panels — magenta, violet, orange spotlights — that act as living showcase tiles, not decoration. Every CTA is a white pill on dark; every card is a translucent or charcoal surface; every section title pulls letter-spacing tight enough to feel like a poster.\"\n\ncolors:\n  primary: \"#ffffff\"\n  on-primary: \"#000000\"\n  accent-blue: \"#0099ff\"\n  ink: \"#ffffff\"\n  ink-muted: \"#999999\"\n  canvas: \"#090909\"\n  surface-1: \"#141414\"\n  surface-2: \"#1c1c1c\"\n  hairline: \"#262626\"\n  hairline-soft: \"#1a1a1a\"\n  inverse-canvas: \"#ffffff\"\n  inverse-ink: \"#000000\"\n  gradient-magenta: \"#d44df0\"\n  gradient-violet: \"#6a4cf5\"\n  gradient-orange: \"#ff7a3d\"\n  gradient-coral: \"#ff5577\"\n  semantic-success: \"#22c55e\"\n\ntypography:\n  display-xxl:\n    fontFamily: GT Walsheim Framer Medium\n    fontSize: 110px\n    fontWeight: 500\n    lineHeight: 0.85\n    letterSpacing: -5.5px\n  display-xl:\n    fontFamily: GT Walsheim Medium\n    fontSize: 85px\n    fontWeight: 500\n    lineHeight: 0.95\n    letterSpacing: -4.25px\n    fontFeature: ss02\n  display-lg:\n    fontFamily: GT Walsheim Medium\n    fontSize: 62px\n    fontWeight: 500\n    lineHeight: 1.00\n    letterSpacing: -3.1px\n    fontFeature: ss02\n  display-md:\n    fontFamily: GT Walsheim Medium\n    fontSize: 32px\n    fontWeight: 500\n    lineHeight: 1.13\n    letterSpacing: -1.0px\n  headline:\n    fontFamily: Inter\n    fontSize: 22px\n    fontWeight: 700\n    lineHeight: 1.20\n    letterSpacing: -0.8px\n    fontFeature: cv05\n  subhead:\n    fontFamily: Inter Variable\n    fontSize: 24px\n    fontWeight: 400\n    lineHeight: 1.30\n    letterSpacing: -0.01px\n    fontFeature: cv11\n  body-lg:\n    fontFamily: Inter Variable\n    fontSize: 18px\n    fontWeight: 400\n    lineHeight: 1.30\n    letterSpacing: -0.18px\n    fontFeature: cv11\n  body:\n    fontFamily: Inter Variable\n    fontSize: 15px\n    fontWeight: 400\n    lineHeight: 1.30\n    letterSpacing: -0.15px\n    fontFeature: cv11\n  body-sm:\n    fontFamily: Inter Variable\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 1.40\n    letterSpacing: -0.14px\n    fontFeature: cv11\n  caption:\n    fontFamily: Inter Variable\n    fontSize: 13px\n    fontWeight: 500\n    lineHeight: 1.20\n    letterSpacing: -0.13px\n    fontFeature: cv11\n  micro:\n    fontFamily: Inter Variable\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 1.20\n    letterSpacing: -0.12px\n    fontFeature: cv11\n  button:\n    fontFamily: Inter Variable\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 1.0\n    letterSpacing: -0.14px\n    fontFeature: cv11\n\nrounded:\n  xs: 4px\n  sm: 6px\n  md: 10px\n  lg: 15px\n  xl: 20px\n  xxl: 30px\n  pill: 100px\n  full: 9999px\n\nspacing:\n  hair: 1px\n  xxs: 4px\n  xs: 8px\n  sm: 12px\n  md: 15px\n  lg: 20px\n  xl: 30px\n  xxl: 40px\n  section: 96px\n\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 10px 15px\n  button-primary-pressed:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n  button-secondary:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 10px 15px\n  button-translucent:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.xxl}\"\n    padding: 8px 14px\n  button-icon-circular:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.full}\"\n    size: 40px\n  pricing-tab-default:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-muted}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 8px 14px\n  pricing-tab-selected:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 8px 14px\n  text-input:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: 10px 14px\n  text-input-focused:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: 10px 14px\n  pricing-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.xl}\"\n    padding: 24px\n  pricing-card-featured:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.xl}\"\n    padding: 24px\n  template-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.lg}\"\n    padding: 12px\n  gradient-spotlight-card:\n    backgroundColor: \"{colors.gradient-violet}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.subhead}\"\n    rounded: \"{rounded.xl}\"\n    padding: 32px\n  gradient-spotlight-card-magenta:\n    backgroundColor: \"{colors.gradient-magenta}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.subhead}\"\n    rounded: \"{rounded.xl}\"\n    padding: 32px\n  gradient-spotlight-card-orange:\n    backgroundColor: \"{colors.gradient-orange}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.subhead}\"\n    rounded: \"{rounded.xl}\"\n    padding: 32px\n  product-mockup-tile:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.xl}\"\n    padding: 16px\n  feature-row:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.xs}\"\n  comparison-row:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-muted}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.xs}\"\n  top-nav:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.xs}\"\n    height: 56px\n  faq-row:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: 24px\n  footer:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-muted}\"\n    typography: \"{typography.caption}\"\n    rounded: \"{rounded.xs}\"\n    padding: 64px 32px\n---\n\n## Overview\n\nFramer's marketing canvas is a near-pure black artboard. The dominant surface is `{colors.canvas}` — almost pure bl\n…(brief truncated)\n"
+}

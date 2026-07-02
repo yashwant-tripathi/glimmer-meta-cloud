@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/featured-categories",
+      "auth": false,
+      "purpose": "Fetch the list of featured gift categories with image and description for the landing page.",
+      "request_body": "",
+      "response": "[{ \"id\": int, \"name\": string, \"image_url\": string, \"description\": string }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/featured-products",
+      "auth": false,
+      "purpose": "Fetch featured handmade gift products to display on the landing page. Includes image, name, description, price.",
+      "request_body": "",
+      "response": "[{ \"id\": int, \"name\": string, \"description\": string, \"image_url\": string, \"price\": float }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reviews",
+      "auth": false,
+      "purpose": "Fetch latest customer reviews and ratings for the Customer Reviews carousel.",
+      "request_body": "",
+      "response": "[{ \"id\": int, \"name\": string, \"review_text\": string, \"rating\": int, \"date\": string }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/instagram-gallery",
+      "auth": false,
+      "purpose": "Fetch image URLs of recent Instagram posts for the Instagram Gallery masonry section.",
+      "request_body": "",
+      "response": "[{ \"id\": int, \"image_url\": string, \"caption\": string }]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/contact-messages",
+      "auth": false,
+      "purpose": "Submit a contact message through the contact form. Sends data to store and triggers notifications for admin review.",
+      "request_body": "{ \"name\": string, \"email\": string, \"phone\": string, \"message\": string }",
+      "response": "{ \"status\": \"success\", \"message\": \"Thank you for reaching out!\" }"
+    }
+  ]
+}

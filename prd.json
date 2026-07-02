@@ -1,0 +1,492 @@
+{
+  "project_metadata": {
+    "project_name": "gift-moments-sync",
+    "project_category": "Business Website / Luxury Handmade Gifts",
+    "description": "A premium, modern, single-page business website for SS Celebration Studio, a luxury handmade gift and surprise brand. Fuses elegant glassmorphism UI, luxury palette, Framer Motion micro-interactions, sticky navigation, dark/light mode, and WhatsApp-integrated CTAs. Backend delivers live product, category, review, Instagram, and contact data.",
+    "core_purpose": "To present SS Celebration Studio as the premier destination for premium, handmade luxury gifts and surprises, while providing all essential information, trust signals, and a streamlined WhatsApp ordering/contact funnel.",
+    "target_audience": "Affluent, style-conscious shoppers seeking elegant, memorable, and personalized handmade gifts, event surprises, and luxury hampers in India.",
+    "key_features": [
+      "Elegant glassmorphism full-screen landing page with luxury palette (lavender, white, pink, gold accents)",
+      "Sticky glassy nav with dark/light mode and WhatsApp quick-trigger",
+      "Full-page hero with display headings, brand intro, 2 luxury CTAs",
+      "'Why Choose Us' 6-card glass grid with gold icons and copy",
+      "Featured Categories grid (9 luxury image cards, live API)",
+      "Featured Products grid/cards (image, name, price, WhatsApp order, live API)",
+      "Customer Reviews carousel (star ratings, slide/fade, live API)",
+      "Instagram masonry gallery (live API)",
+      "Premium contact card plus glassmorphism contact form (API submit)",
+      "Floating WhatsApp, back-to-top buttons, animated loading overlay (Framer)",
+      "Fully responsive, soft luxury visual DNA, all sections as React components"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 1,
+        "purpose": "Showcase SS Celebration Studio with premium, inviting homepage and access to contact/cart via WhatsApp. Builds trust, surfaces categories, featured gifts, reviews, imagery, and makes ordering or inquiries easy for luxury gift shoppers.",
+        "description": "Single luxury landing page for SS Celebration Studio. Max-width centered content with elegant glassmorphism sections. Structure: Sticky glassy navbar, full-screen hero (centered, radiant), 6-card 'Why Choose Us' grid, 9-card featured categories grid, 6-9 featured product cards with WhatsApp actions, customer reviews carousel with gold-star ratings, Instagram photo masonry, two-column contact section (left info/socials, right form), floating WhatsApp, floating back-to-top, glassmorphism footer. Every primary section in own component. Smooth scroll, back-to-top, header sticks with color transitions. Supports dark/light mode (all palettes), all animations via Framer Motion. LoadingScreen shown on any page API load or route transition. Fully mobile-optimized, touch-friendly, all CTA/utility elements large/tappable. Scrolls snap gently to landmarks. Elegant gold/lavender accent line beneath titles. All visuals reinforce premium handmade brand and soft feminine aesthetic.",
+        "sections": [
+          "HeroSection",
+          "WhyChooseUsSection",
+          "FeaturedCategoriesGrid",
+          "FeaturedProductsGrid",
+          "CustomerReviewsCarousel",
+          "InstagramGallery",
+          "ContactFormSection",
+          "Footer",
+          "FloatingWhatsAppButton",
+          "BackToTopButton",
+          "LoadingScreen"
+        ],
+        "content_notes": "Hero: Full-bleed glassmorphism hero card with logo, heading, subheading, beautiful gradient, two major CTAs — 'Shop Now' (plan for eCom/WhatsApp deep link in future), 'Order on WhatsApp'.\nWhy Choose Us: 6 unique glass cards with icons — e.g., Handcrafted, Customization, Premium Quality, Same Day Deliveries, Memorable Unboxing, Trusted by 3000+.\nFeatured Categories: 9 luxury image cards (Hampers, Decor, Surprise Boxes, Party Gifts, Occasion Gifts, Personalized, Mini Gifts, Festive, Premium Boxes).\nFeatured Products: 6-9 cards, each with image, name, short text, gold price, WhatsApp order button launches chat with prefilled product name.\nCustomer Reviews: Carousel/slideshow, auto-scroll with manual controls, displays 5-star ratings, partial name anonymization if needed.\nInstagram Gallery: Fetches and lays out 10+ recent images in masonry grid; responsive.\nContact: Left (business info, WhatsApp/Instagram links), right (glassmorphism contact form). Success toast/modal.\nFloating WhatsApp: Always floating, accessible. Back-to-top shows after scroll down. Smooth motion on section scroll/paging. All data loads with loading screen.\nGlassmorphism throughout: all cards, navs, carousels, buttons, with soft shadow and gold-lavender details. Luxury typography, high-contrast dark/light palettes. \nSection IDs for nav scroll: #home, #categories, #products, #reviews, #gallery, #contact.",
+        "data_needs": [
+          "GET /api/featured-categories",
+          "GET /api/featured-products",
+          "GET /api/reviews",
+          "GET /api/instagram-gallery",
+          "POST /api/contact-messages"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "sticky",
+      "position": "top",
+      "style": "Premium, sticky, glassmorphism, gold accent, rounded buttons and luxury typography.",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Dark/Light Switch",
+        "Floating WhatsApp Button"
+      ],
+      "links": [
+        {
+          "label": "Home",
+          "route": "#home"
+        },
+        {
+          "label": "Categories",
+          "route": "#categories"
+        },
+        {
+          "label": "Products",
+          "route": "#products"
+        },
+        {
+          "label": "Reviews",
+          "route": "#reviews"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Premium, feminine, luxury handmade. Glassmorphism across all cards/CTAs. Palette: Lavender (#B497D6), white, soft purple, light pink, gold accents. Typography: large display serif for headings, modern sans-serif for body. High contrast for readability, gold/lavender gradients, soft shadows, focus glow for inputs/buttons. Visual motifs: floral curves, blurred backgrounds, gold dividers. Surfaces are subtly layered. All sections/components separated visually by color or glass contrast. Generous spacing. Card corners very rounded. Button/CTA outlines and icons in gold.",
+      "color_scheme": "light",
+      "primary_color": "#B497D6 (lavender)",
+      "secondary_color": "#F4C2C2 (light pink)",
+      "accent_color": "#FFD700 (gold)",
+      "font_family": "'Playfair Display', 'Montserrat', Arial, sans-serif; headings in Playfair, body in Montserrat.",
+      "font_type": "serif for headings, modern sans-serif for body",
+      "border_radius": "xl (32px on cards, buttons: 24px, nav: 32px)",
+      "shadow_style": "Soft gold-tinted drop shadow, subtle inner-glow on glass",
+      "animation_style": "Framer Motion with softened, luxe transitions, staggered grid/card reveals, smooth fade/slide.",
+      "interaction_style": "Animated on entry/hover, glass lifts, gold glow on hover, all CTAs accentuated, floating buttons pulse, smooth scroll."
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "section",
+        "description": "Premium sticky navigation bar with a centered logo, left-aligned menu links (Home, Categories, Products, Reviews, Gallery, Contact), right-aligned dark/light mode toggle (glass smooth shadowed icon button), and a gold-accented WhatsApp icon button. Uses a semi-transparent blurred glassmorphism background with subtle border and gold shadows. Responsive (collapses to hamburger menu on mobile). Framer Motion for entrance and hover animations. Navigation scrolls smoothly to sections.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Fixed top navigation, dark/light toggle, section jump links, WhatsApp quick-access.",
+        "props": []
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "section",
+        "description": "Full-screen hero area with elegant center-aligned heading ('Creating Beautiful Gift Moments'), soft subheading ('Handmade Hampers • Decor • Surprise Boxes • Customized Gifts') beneath. Two radiant CTAs: 'Shop Now' (primary, lavender-gold gradient, pill-shaped, box shadow, slight glass blur) and 'Order on WhatsApp' (outlined, gold accent, opens new WhatsApp chat with +91 8200011921). Background: light, premium blurred floral/photo overlay with glassmorphism card at center, soft spotlight. Framer Motion slide/fade-in on load. Responsive typography, ample padding.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Brand introduction, instant CTA access, set luxury mood.",
+        "props": []
+      },
+      {
+        "component_name": "WhyChooseUsSection",
+        "type": "section",
+        "description": "Luxury grid (3x2 on desktop, stacked on mobile/tablet) of 6 premium glassmorphism cards each with gold-accented icon, bold heading (e.g., 'Handcrafted Elegance'), and 1-2 line soft text. Cards hover-lift and glow with gold-shadow. Framer Motion staggered reveal and hover effects. Glassmorphism: blurred white with soft border, gold + lavender sparkles. Section has elegant section title at top.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase brand differentiators and inspire trust.",
+        "props": []
+      },
+      {
+        "component_name": "FeaturedCategoriesGrid",
+        "type": "section",
+        "description": "Beautiful grid of 9 image cards for gift categories. Each card: soft-shadowed, rounded, with glass overlay, category image, category name (bold), and brief luxe description below. Gold border on hover, scale animation, Framer Motion scroll-in. Well-spaced columns, works responsively (carousel on mobile). Header/title at top. Card links are non-clickable (info only).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visually highlight product/gift categories",
+        "props": []
+      },
+      {
+        "component_name": "FeaturedProductsGrid",
+        "type": "section",
+        "description": "3-4 column grid (responsive) of handmade gift product cards. Each: product image in rounded card, title, luxury short description, price in gold text, and 'Order on WhatsApp' button (lavender with gold border, WhatsApp icon, opens WhatsApp with product details). Card hovers: shadow and subtle glass shine. Framer Motion: staggered pop-in. Section has a soft pink/lavender background gradient and elegant header.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show featured handmade products and enable quick WhatsApp inquiries/orders.",
+        "props": []
+      },
+      {
+        "component_name": "CustomerReviewsCarousel",
+        "type": "section",
+        "description": "Carousel of real customer reviews with star ratings (gold stars), review snippet, customer name, and optional date. Each card: glassmorphism with lavender-gold highlight, gentle shadow, and slide/fade carousel animation (Framer Motion). Swipes on mobile and arrow controls (desktop). Section header/title styled with premium type.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Build trust and social proof.",
+        "props": []
+      },
+      {
+        "component_name": "InstagramGallery",
+        "type": "section",
+        "description": "Masonry layout gallery (3-4 column responsive) of real Instagram post images, slight roundness, hover to show caption overlay (framed in gold on hover). Lazy-loaded images animate on scroll in with Framer Motion. Gallery header/title in luxury font. Grid adapts on mobile. Instagram handle in corner (no live follow button).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Display SS Celebration Studio Instagram visuals for authenticity and inspiration.",
+        "props": []
+      },
+      {
+        "component_name": "ContactFormSection",
+        "type": "section",
+        "description": "Two-column layout (mobile stacks): on left, premium contact info card with phone (+91 8200011921), business name, location, WhatsApp icon, social links (Instagram); on right, elegant glassmorphism contact form (fields for Name, Email, Phone, Message). Large radiant 'Send' button (lavender/gold). Form validates, animates on submit (Framer Motion), shows success toast/message. Section header/title at top. Card and form edges in soft gold. Use gold accent dividers/lines where appropriate.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Collect and display enquiries and business contact info.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "section",
+        "description": "Full-width elegant footer with luxury soft-pink/lavender gradient background, semi-glassmorphism overlay. Columns: (1) Quick Links (Home, Categories, Products, Contact) — gold underlines on hover, (2) Business Contact Info (address, phone, WhatsApp, email), (3) Social Media icons (Instagram, WhatsApp) with gold shadows. Lower section: copyright notice, discrete thin gold border. Responsive 1-3 columns, small text, tint background darkens in dark mode.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Provide site navigation, contact info, and legal details.",
+        "props": []
+      },
+      {
+        "component_name": "FloatingWhatsAppButton",
+        "type": "utility",
+        "description": "Circular lavender-gold WhatsApp button fixed to the bottom right. Always visible, pulses gently (Framer Motion). Clicking opens WhatsApp web/app with chat to +91 8200011921 and prefilled custom greeting. Small gold shadow. Accessible label for screen readers.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Enable instant order/query on WhatsApp from any scroll position.",
+        "props": []
+      },
+      {
+        "component_name": "BackToTopButton",
+        "type": "utility",
+        "description": "Elegant circular glassmorphism button with up-arrow icon, fixed bottom left (above tablet breakpoint), appears after scroll Y \u003e 300px. Gold glow and slight pop on hover. Smooth scrolls to page top when clicked. Supports dark/light mode contrast. Animates in/out with Framer Motion.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Improve long-page navigation; luxury feel.",
+        "props": []
+      },
+      {
+        "component_name": "LoadingScreen",
+        "type": "utility",
+        "description": "Full-page overlay loading animation with luxurious spinning gift box or subtle ring (lavender/gold), glassmorphism blur. Shows on all data fetches and initial load. Framer Motion entrance/exit for overlay. Elegant branded typography for 'SS Celebration Studio' below spinner.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visual feedback during async data loads, brand reinforcement.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1400px",
+      "spacing": "md-lg (32-40px between sections, 16-24px grid gutters)",
+      "footer_links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Categories",
+          "route": "#categories"
+        },
+        {
+          "label": "Products",
+          "route": "#products"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/featured-categories",
+        "method": "GET",
+        "purpose": "Fetch the list of featured gift categories with image and description for the landing page.",
+        "request_body": "",
+        "response": "[{ \"id\": int, \"name\": string, \"image_url\": string, \"description\": string }]",
+        "auth": false,
+        "used_by": [
+          "FeaturedCategoriesGrid"
+        ]
+      },
+      {
+        "endpoint": "/api/featured-products",
+        "method": "GET",
+        "purpose": "Fetch featured handmade gift products to display on the landing page. Includes image, name, description, price.",
+        "request_body": "",
+        "response": "[{ \"id\": int, \"name\": string, \"description\": string, \"image_url\": string, \"price\": float }]",
+        "auth": false,
+        "used_by": [
+          "FeaturedProductsGrid"
+        ]
+      },
+      {
+        "endpoint": "/api/reviews",
+        "method": "GET",
+        "purpose": "Fetch latest customer reviews and ratings for the Customer Reviews carousel.",
+        "request_body": "",
+        "response": "[{ \"id\": int, \"name\": string, \"review_text\": string, \"rating\": int, \"date\": string }]",
+        "auth": false,
+        "used_by": [
+          "CustomerReviewsCarousel"
+        ]
+      },
+      {
+        "endpoint": "/api/instagram-gallery",
+        "method": "GET",
+        "purpose": "Fetch image URLs of recent Instagram posts for the Instagram Gallery masonry section.",
+        "request_body": "",
+        "response": "[{ \"id\": int, \"image_url\": string, \"caption\": string }]",
+        "auth": false,
+        "used_by": [
+          "InstagramGallery"
+        ]
+      },
+      {
+        "endpoint": "/api/contact-messages",
+        "method": "POST",
+        "purpose": "Submit a contact message through the contact form. Sends data to store and triggers notifications for admin review.",
+        "request_body": "{ \"name\": string, \"email\": string, \"phone\": string, \"message\": string }",
+        "response": "{ \"status\": \"success\", \"message\": \"Thank you for reaching out!\" }",
+        "auth": false,
+        "used_by": [
+          "ContactFormSection"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "FeaturedCategory",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "FeaturedProduct",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "price",
+              "type": "float"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "Review",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "review_text",
+              "type": "string"
+            },
+            {
+              "name": "rating",
+              "type": "int"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "rating"
+          ]
+        },
+        {
+          "model_name": "InstagramPost",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": []
+        },
+        {
+          "model_name": "ContactMessage",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "created_at"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "5MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "Single-page (hash/internal scroll only)",
+      "styling": "TailwindCSS + custom theme variables",
+      "state_management": "React built-in hooks/useState",
+      "animation": "Framer Motion (spring/fade/masonry/hover/load)",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "none",
+      "dependencies": [
+        "gin",
+        "gorm.io/gorm",
+        "pq",
+        "framer",
+        "validator"
+      ]
+    }
+  }
+}
